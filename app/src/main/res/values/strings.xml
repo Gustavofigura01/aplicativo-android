@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ColorVision</string>
+    <string name="title_activity_color_result">ColorResultActivity</string>
+</resources>

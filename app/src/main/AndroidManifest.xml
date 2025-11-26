@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.gustavofigura.colorvision">
+
+    <!-- Permissões para Bluetooth Clássico e BLE ANTES do Android 12 (API nível 30 e inferior) -->
+    <!-- Permissão para realizar operações básicas de Bluetooth, como solicitar uma conexão,
+         aceitar uma conexão e transferir dados. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <!-- Permissão para iniciar a descoberta de dispositivos ou manipular as configurações de Bluetooth. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+
+    <!--
+        Permissões de LOCALIZAÇÃO.
+        Necessárias para a descoberta de dispositivos Bluetooth (tanto clássico quanto BLE)
+        em dispositivos com Android 6.0 (API nível 23) até Android 11 (API nível 30).
+        A partir do Android 10 (API 29), ACCESS_FINE_LOCATION é geralmente necessário.
+        Se o seu app não precisa derivar a localização física dos resultados da varredura,
+        você pode usar ACCESS_COARSE_LOCATION, mas FINE é mais comum para Bluetooth.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30"/>
+    <!-- Alternativamente, se a localização precisa não for estritamente necessária: -->
+    <!-- <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" android:maxSdkVersion="30" /> -->
+
+    <!--
+        Permissões para Bluetooth A PARTIR do Android 12 (API nível 31 e superior).
+        Essas permissões são mais granulares e substituem a necessidade de BLUETOOTH e BLUETOOTH_ADMIN
+        para muitas operações comuns.
+    -->
+    <!-- Necessário para descobrir e parear novos dispositivos Bluetooth (clássico ou BLE).
+         android:usesPermissionFlags="neverForLocation" indica que seu app não usa os resultados
+         da varredura Bluetooth para inferir a localização física do usuário. Se você *usa*
+         Bluetooth para localização, remova este atributo e declare também ACCESS_FINE_LOCATION
+         (mesmo no Android 12+). -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <!-- Necessário para se conectar a dispositivos Bluetooth já pareados. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Necessário para tornar o dispositivo detectável para outros dispositivos Bluetooth (hospedar uma conexão). -->
+    <!-- <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" /> -->
+
+
+    <!--
+        Opcional: Declare que seu aplicativo usa o recurso Bluetooth.
+        Isso pode ser usado pela Google Play Store para filtrar aplicativos em dispositivos
+        que não possuem hardware Bluetooth. Defina android:required="true" se o Bluetooth
+        for essencial para o seu aplicativo, ou "false" se for um recurso opcional.
+    -->
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
+    <!-- Se o seu aplicativo usa especificamente Bluetooth Low Energy (BLE): -->
+    <!-- <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/> -->
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApp">
+
+        <!-- Splash como primeira tela -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MyApp">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- MainActivity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:label="@string/app_name" />
+    </application>
+
+</manifest>
